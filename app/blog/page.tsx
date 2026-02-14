@@ -148,14 +148,14 @@ export default function Blog() {
       {/* Page Header */}
       <Section>
         <SectionContent className="pt-24 text-center">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl mx-auto">
             <p className="text-primary mb-4 text-xs font-semibold tracking-widest uppercase">
               Knowledge Hub
             </p>
             <h1 className="mb-6 text-4xl font-bold text-balance md:text-5xl">
               Expert Car Care Insights & Tips
             </h1>
-            <p className="text-lg leading-relaxed opacity-80">
+            <p className="leading-relaxed opacity-80">
               Stay informed with our latest articles on car detailing, repairs,
               maintenance, and protection. Learn from industry experts to keep
               your vehicle in pristine condition.
