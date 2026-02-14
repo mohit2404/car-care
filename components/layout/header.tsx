@@ -39,7 +39,7 @@ export default function Header({ className }: Props) {
         className,
       )}
     >
-      <div className="wrapper flex items-center justify-between py-5">
+      <div className="wrapper flex items-center justify-between py-4">
         <div className="flex items-center gap-2">
           <div className="bg-primary h-8 w-8 rounded-full" />
           <Link href="/" className="text-xl font-bold">

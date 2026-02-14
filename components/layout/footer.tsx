@@ -62,49 +62,28 @@ export default function Footer() {
     <footer className="bg-card text-card-foreground">
       <div className="wrapper space-y-7">
         <div className="flex flex-col gap-7 md:flex-row">
-          <div className="w-full space-y-5 lg:w-3/5">
-            <div>
-              <h3 className="mb-3 text-base font-semibold">Contact</h3>
-              <div className="text-foreground/80 space-y-3 text-sm">
-                <div className="flex items-center gap-3">
-                  <Phone className="text-primary h-4 w-4" />
-                  <a href={`tel:${BRAND.PHONE}`} className="hover:underline">
-                    {BRAND.PHONE}
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Mail className="text-primary h-4 w-4" />
-                  <a href={`mailto:${BRAND.EMAIL}`} className="hover:underline">
-                    {BRAND.EMAIL}
-                  </a>
-                </div>
+          <div className="grid w-full grid-cols-2 gap-7">
+            {FOOTER_SECTIONS.map((section) => (
+              <div key={section.title}>
+                <h3 className="mb-6 text-lg font-semibold">{section.title}</h3>
+                <ul className="space-y-4 text-sm">
+                  {section.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="group text-muted-foreground hover:text-foreground flex items-start gap-2 transition"
+                      >
+                        {link.label}
+                        <ArrowUpRight className="size-3 -translate-x-2 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-            <div className="grid grid-cols-2">
-              {FOOTER_SECTIONS.map((section) => (
-                <div key={section.title}>
-                  <h3 className="mb-6 text-lg font-semibold">
-                    {section.title}
-                  </h3>
-                  <ul className="space-y-4 text-sm">
-                    {section.links.map((link) => (
-                      <li key={link.label}>
-                        <Link
-                          href={link.href}
-                          className="group text-muted-foreground hover:text-foreground flex items-start gap-2 transition"
-                        >
-                          {link.label}
-                          <ArrowUpRight className="size-3 -translate-x-2 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            ))}
           </div>
 
-          <div className="w-full md:pl-7 lg:w-2/5">
+          <div className="w-full">
             <div className="max-w-md">
               <div className="mb-4 flex items-center gap-3">
                 <div className="bg-primary relative h-8 w-8 rounded-full">
